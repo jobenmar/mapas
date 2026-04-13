@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Europe Through the Centuries — XV to XVII</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <header id="header">
+      <h1>Europe Through the Centuries</h1>
+      <div class="header-sep"></div>
+      <p class="subtitle">Territorial control from the XV to the XVII century</p>
+    </header>
+
+    <!-- ── Body row ──────────────────────────────────────────────────── -->
+    <div id="body-row">
+
+      <!-- Map -->
+      <div id="map-wrapper">
+        <svg id="map"></svg>
+        <div id="tooltip" class="hidden"></div>
+        <button id="btn-reset-zoom" title="Reset zoom">⊕</button>
+        <p id="map-hint">Scroll to zoom · Drag to pan · Click territory to focus</p>
+        <div id="loading">Loading historical data…</div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div id="info-card">
+          <h3 id="info-name">Hover over a territory</h3>
+          <p id="info-ruler"></p>
+        </div>
+        <div id="legend">
+          <h3>Major Powers</h3>
+          <div id="legend-items"></div>
+        </div>
+      </aside>
+
+    </div><!-- /body-row -->
+
+    <!-- ── Timeline footer ───────────────────────────────────────────── -->
+    <footer id="timeline-footer">
+
+      <p id="headline-text"></p>
+
+      <div id="events-scroll">
+        <ul id="events-list"></ul>
+      </div>
+
+      <div id="controls-row">
+        <button class="ctrl-btn" id="btn-prev" title="Previous century">&#8249;</button>
+        <button class="ctrl-btn" id="btn-play" title="Play">▶</button>
+        <button class="ctrl-btn" id="btn-next" title="Next century">&#8250;</button>
+
+        <div id="slider-track">
+          <div id="year-markers"></div>
+          <div id="event-markers"></div>
+          <input type="range" id="year-slider" min="0" max="3" step="1" value="0" />
+        </div>
+
+        <div id="year-display">
+          <span id="current-year">1400</span>
+          <span id="century-label"></span>
+        </div>
+      </div>
+
+    </footer>
+
+  </div><!-- /app -->
+
+  <!-- D3 v7 (CDN) -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Historical color mapping and context data -->
+  <script src="js/colormap.js"></script>
+  <!-- Main application -->
+  <script src="js/app.js"></script>
+</body>
+</html>
